@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playa Grande Costa Rica Rentals</title>
+<meta name="claude:search" content="A vacation and long-term rental website for homes in Playa Grande, Costa Rica. Visitors switch between short stays and monthly leases, filter homes, open a listing to estimate the cost and send an inquiry by WhatsApp. Jungle green and cream design with an illustrated beach and palm scene, like a boutique property-rental or holiday-home site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried, local; a small team that knows the beach.
+   IDEA: a beach-town rental board: hand-painted house cards pinned under the palms.
+   PICTURE: layered Guanacaste scene: jungle hills, Pacific sunset, palms, a lit casita, a leatherback's track on the sand.
+   COLOUR and TYPE: the gym's palette: jungle green, deep green, cream, sage, gold accent. Fraunces headings, Mulish body.
+   LAYOUT: deep-green header and hero, search card riding the scene's edge, then listings, long-term, area, owners, FAQ, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EEE4,#111a11);--ink:light-dark(#1E2A1C,#EDE8DC);--soft:light-dark(#56604F,#b4bca7);
+--card:light-dark(#FFFCF6,#18241a);--sage:light-dark(#DDE3CD,#1c2a1c);--line:light-dark(#dcd5c4,#2d3f2c);
+--green:#2F4A2C;--deep:#1B2C1B;--gold:#E3C378;--cream:#F3EEE4;
+--sky1:light-dark(#F0C873,#1a2b3a);--sky2:light-dark(#F8E4B8,#3b4a52);--sun:light-dark(#F6D58A,#EDE3C8);--sea:light-dark(#6f9a92,#2c4a4f);--sea2:light-dark(#8fb5aa,#3d5f60);--sand:light-dark(#e9d6ad,#4a4636);--win:light-dark(#E3C378,#f2cf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--soft);font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--gold);color:var(--deep);font-weight:800;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.dark{background:var(--green);color:var(--cream)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:19px;line-height:1.1}
+.brand small{display:block;font:600 12px Mulish,sans-serif;opacity:.75}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;opacity:.88}.links a:hover{opacity:1;color:var(--gold)}
+#menuBtn{display:none;background:none;border:1.5px solid rgba(243,238,228,.4);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+/* hero */
+.hero{background:var(--deep);color:var(--cream);padding:clamp(36px,5vw,64px) max(5vw,16px) 0;text-align:center}
+.hero p{margin:0 auto 26px;color:rgba(243,238,228,.85);font-size:18px}
+.scene{display:block;width:100%;height:clamp(220px,30vw,400px)}
+.mosaic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:clamp(300px,42vw,560px);max-width:1340px;margin:0 auto;padding-bottom:0}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px 18px 0 0}
+.mosaic img:first-child{grid-row:1/3}.mosaic img:nth-child(2){border-radius:18px}
+.mosaic img:nth-child(3){border-radius:18px 18px 0 0}
+.card img.pic{display:block;width:100%;aspect-ratio:400/250;height:auto;object-fit:cover}
+.tag.real{background:var(--gold);color:var(--deep)}
+.gal{position:relative}
+.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:inherit}
+.gal .track::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center;display:block}
+.gal .gb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,238,228,.92);color:var(--deep);font-size:22px;cursor:pointer}
+.gal .prev{left:10px}.gal .next{right:10px}
+.gal .count{position:absolute;bottom:10px;right:12px;background:rgba(27,44,27,.8);color:var(--cream);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.feature .gal{border-radius:22px;overflow:hidden}
+.dlg .gal img{aspect-ratio:400/250}
+.sky1{stop-color:var(--sky1)}.sky2{stop-color:var(--sky2)}
+/* search */
+.search{position:relative;margin:-64px auto 0;max-width:1000px;background:var(--card);border-radius:22px;box-shadow:0 18px 50px rgba(20,30,18,.22);padding:18px;z-index:2}
+.seg{display:inline-flex;background:var(--sage);border-radius:999px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--cream)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+input,select,textarea{font-size:16px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+textarea{min-height:96px;resize:vertical}
+.sample{font-size:13px;color:var(--soft);margin:14px 0 0}
+/* listings */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.toolbar select{width:auto;min-height:44px;border-radius:999px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,30,18,.14)}
+.card svg.pic{display:block;width:100%;aspect-ratio:400/250;height:auto}
+.card .body{padding:16px 18px 18px;display:grid;gap:6px;flex:1}
+.card h3{margin:0;font-size:21px}
+.meta{font-size:14px;color:var(--soft)}
+.price{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.price b{font-family:Fraunces,serif;font-size:22px;white-space:nowrap}
+.tag{position:absolute;top:12px;left:12px;background:rgba(27,44,27,.86);color:var(--cream);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,238,228,.92);color:var(--green);cursor:pointer;display:grid;place-items:center}
+.fav[aria-pressed=true] svg{fill:#c0563f;stroke:#c0563f}
+.empty{padding:40px;text-align:center;border:1.5px dashed var(--line);border-radius:20px;color:var(--soft)}
+/* long term */
+.sagebg{background:var(--sage)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.perks{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.perks li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.perks b{font-family:Fraunces,serif;font-size:19px;font-weight:600;line-height:1.2}
+/* area */
+.season{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:18px 0 6px}
+.season div{height:38px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.dry{background:var(--gold);color:var(--deep)}.wet{background:var(--green);color:var(--cream)}
+.turtle{height:8px!important;background:#7c9b8f;margin-top:2px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.dist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.dist span:last-child{font-weight:800;white-space:nowrap}
+.gymcard{margin-top:24px;background:var(--deep);color:var(--cream);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.gymcard p{margin:0;flex:1 1 240px;color:rgba(243,238,228,.86)}
+/* owners + faq */
+.dark{background:var(--green);color:var(--cream)}
+.dark .lede{color:rgba(243,238,228,.82)}
+.dark input,.dark textarea,.dark select{background:rgba(243,238,228,.08);border-color:rgba(243,238,228,.3)}
+.dark label{color:rgba(243,238,228,.8)}
+form.stack{display:grid;gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:17px;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--soft)}details[open] summary::after{content:"–"}
+details p{color:var(--soft)}
+footer{background:var(--deep);color:rgba(243,238,228,.8);padding:40px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+/* dialog */
+dialog{width:min(980px,100vw - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(17,26,17,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.dlg svg.pic{display:block;width:100%;height:auto;aspect-ratio:400/250}
+.dlg .l{padding:22px}.dlg .r{padding:22px;background:var(--card);border-left:1px solid var(--line)}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--deep);font-size:22px;cursor:pointer;z-index:2}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;padding:0;list-style:none}
+.feat li{background:var(--sage);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.calc{display:grid;gap:6px;margin:14px 0;font-size:15px}
+.calc div{display:flex;justify-content:space-between;gap:10px}.calc span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc .tot{border-top:1px solid var(--line);padding-top:8px;font-weight:800;font-size:17px}
+.msg{white-space:pre-wrap;background:var(--sage);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.note{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.links{display:none}#menuBtn{display:inline-block;margin-left:auto}.links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--deep);padding:12px max(5vw,16px) 20px;gap:0}.links.open a{padding:12px 0}
+.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields .btn{grid-column:1/-1}.two,.dlg{grid-template-columns:minmax(0,1fr)}.dlg .r{border-left:0;border-top:1px solid var(--line)}.navwa{display:none}}
+@media(max-width:600px){.mosaic{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.mosaic img:first-child{grid-row:auto;aspect-ratio:4/3;border-radius:18px 18px 0 0}.mosaic img:not(:first-child){display:none}.search{margin-top:-30px;border-radius:18px}.fields,.row2{grid-template-columns:minmax(0,1fr)}.perks li{grid-template-columns:minmax(0,1fr);gap:4px}.toolbar select{margin-left:0}.season div{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}#waves{animation:none!important}}
+@keyframes drift{to{transform:translateX(-60px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="palm" viewBox="0 0 100 200">
+  <path d="M52 200 C50 150 44 105 50 62" fill="none" stroke="#4b3b29" stroke-width="7" stroke-linecap="round"/>
+  <path d="M52 200 C50 150 44 105 50 62" fill="none" stroke="#7a6347" stroke-width="2" stroke-linecap="round" transform="translate(2 0)"/>
+  <g fill="#2F4A2C"><path d="M50 62 C30 40 10 46 0 64 C18 52 34 54 50 64Z"/><path d="M50 62 C70 38 90 44 100 62 C82 52 66 54 50 64Z"/><path d="M50 62 C42 30 22 18 8 22 C28 28 40 44 50 64Z"/><path d="M50 62 C60 30 80 18 94 24 C74 28 60 44 50 64Z"/><path d="M50 62 C50 36 56 16 66 6 C58 26 56 44 50 64Z"/></g>
+  <g fill="#4d6e45"><path d="M50 62 C34 46 18 48 6 60 C22 54 36 56 50 63Z"/><path d="M50 62 C66 46 82 48 94 60 C78 54 64 56 50 63Z"/></g>
+  <circle cx="48" cy="66" r="4" fill="#5b4a2e"/><circle cx="54" cy="67" r="4" fill="#6b5634"/>
+ </symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header>
+ <nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#2F4A2C" stroke="#E3C378" stroke-width="1.5"/><circle cx="20" cy="25" r="7" fill="#E3C378"/><rect x="4" y="26" width="32" height="10" fill="#2F4A2C"/><path d="M6 28h28M9 31h22" stroke="#8fb5aa" stroke-width="1.4"/><use href="#palm" x="12" y="4" width="14" height="26"/></svg><span>Playa Grande<small>Costa Rica Rentals</small></span></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links"><a href="#homes">Homes</a><a href="#long">Long-term</a><a href="#area">The area</a><a href="#owners">Owners</a><a href="#faq">FAQ</a></div>
+  <a class="btn navwa" href="#contact">Ask on WhatsApp</a>
+ </nav>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap">
+  <h1>Stay a week or a year, a short walk from Playa Grande</h1>
+  <p>Hand-picked vacation homes and furnished long-term rentals between the jungle and one of Costa Rica's wildest beaches.</p>
+ </div>
+ <div class="mosaic">
+  <img src="img/kitchen-living-patio.webp" alt="Open kitchen and living room with sliding doors onto a jungle patio" fetchpriority="high">
+  <img src="img/exterior-sm.webp" alt="The house from the garden, surrounded by palms">
+  <img src="img/island-sm.webp" alt="White kitchen island with wooden bar stools">
+ </div>
+</section>
+
+<div style="padding:0 max(4vw,12px)">
+ <form class="search" id="search" aria-label="Search homes">
+  <div class="seg" role="group" aria-label="Stay type">
+   <button type="button" data-mode="short" aria-pressed="true">Short stay</button>
+   <button type="button" data-mode="long" aria-pressed="false">Long-term</button>
+  </div>
+  <div class="fields" id="fShort">
+   <label>Check in<input type="date" id="ci"></label>
+   <label>Check out<input type="date" id="co"></label>
+   <label>Guests<select id="guests"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="4">3 to 4</option><option value="6">5 to 6</option><option value="8">7 to 8</option></select></label>
+   <button class="btn dark" type="submit">Find homes</button>
+  </div>
+  <div class="fields" id="fLong" hidden>
+   <label>Move in<input type="month" id="mi"></label>
+   <label>Lease length<select id="months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></label>
+   <label>Monthly budget<select id="budget"><option value="99999">Any budget</option><option value="1500">Up to $1,500</option><option value="2500">Up to $2,500</option><option value="3500">Up to $3,500</option></select></label>
+   <button class="btn dark" type="submit">Find homes</button>
+  </div>
+ </form>
+</div>
+
+<section class="band feature" id="featured">
+ <div class="wrap two">
+  <div class="gal" id="fGal"></div>
+  <div>
+   <span class="tag real" style="position:static;display:inline-block;margin-bottom:12px">Now renting</span>
+   <h2 id="fName"></h2>
+   <p class="lede" id="fDesc"></p>
+   <ul class="feat" id="fFeat"></ul>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" type="button" id="fOpen">Check dates</button><a class="btn ghost" id="fWa" href="#" rel="noopener">Ask about this home</a></div>
+   <p class="note" style="margin-top:12px">Rates for this home are being finalized. Send your dates and we'll quote you directly.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="homes">
+ <div class="wrap">
+  <h2>Homes near the beach</h2>
+  <p class="lede" id="homesLede">Every home is a short walk or bike ride to the sand. Open one to see what's included and estimate your stay.</p>
+  <div class="toolbar" role="group" aria-label="Filters">
+   <button class="chip" data-f="beach" aria-pressed="false">Under 5 min to beach</button>
+   <button class="chip" data-f="pool" aria-pressed="false">Pool</button>
+   <button class="chip" data-f="work" aria-pressed="false">Work-friendly</button>
+   <button class="chip" data-f="pets" aria-pressed="false">Pet-friendly</button>
+   <button class="chip" data-f="favs" aria-pressed="false">Saved</button>
+   <select id="sort" aria-label="Sort homes"><option value="rec">Recommended</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="near">Closest to beach</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="sample">Homes marked Sample are placeholders for layout. Real homes, photos and rates replace them before launch.</p>
+ </div>
+</section>
+
+<section class="band sagebg" id="long">
+ <div class="wrap two">
+  <div>
+   <h2>Living here, not just visiting</h2>
+   <p class="lede">Remote workers, surfers on a season, families trying out the coast: long-term homes come furnished and set up so you can unpack and start your routine.</p>
+   <button class="btn dark" type="button" id="showLong">See long-term homes</button>
+  </div>
+  <ul class="perks">
+   <li><b>Fully furnished</b><span>Kitchen, linens, outdoor furniture and a proper bed. Bring a suitcase and a board.</span></li>
+   <li><b>Internet that works</b><span>Fiber or reliable wireless where listed, tested before you arrive, with a desk in work-friendly homes.</span></li>
+   <li><b>Clear monthly costs</b><span>Rent, deposit and how electricity, water and cleaning are handled, written down before you sign.</span></li>
+   <li><b>Leases from 3 months</b><span>Stay through the dry season, the green season or the whole year. Extend when you fall for the place.</span></li>
+   <li><b>Someone local</b><span>A WhatsApp message away for a leaking tap, a gas refill or a good mechanic.</span></li>
+  </ul>
+ </div>
+</section>
+
+<div aria-hidden="false" style="background:var(--deep)"><svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of Playa Grande at sunset: jungle hills, the Pacific, palm trees and a lit beach house">
+  <defs>
+   <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#fff3d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#hsky)"/>
+  <circle cx="640" cy="215" r="160" fill="url(#glow)" opacity=".6"/>
+  <circle cx="640" cy="222" r="58" style="fill:var(--sun)"/>
+  <path d="M0 170 C120 120 220 150 300 132 C380 112 440 160 600 228 L0 228Z" fill="#3f5f39" opacity=".55"/>
+  <rect y="226" width="1200" height="80" style="fill:var(--sea)"/>
+  <g id="waves" style="animation:drift 9s linear infinite alternate" stroke-linecap="round" fill="none">
+   <path d="M560 240h160M600 254h90M40 262h220M780 248h300M300 272h360M820 280h260M90 290h180" stroke="#cfe0d4" stroke-opacity=".55" stroke-width="3"/>
+  </g>
+  <path d="M0 300 C200 286 420 292 640 300 C860 308 1040 296 1200 300 L1200 420 L0 420Z" style="fill:var(--sand)"/>
+  <path d="M0 302 C200 288 420 294 640 302 C860 310 1040 298 1200 302" fill="none" stroke="#fffaf0" stroke-opacity=".7" stroke-width="4"/>
+  <path d="M0 210 C60 150 130 170 170 196 C220 150 300 160 330 210 C360 300 300 340 0 360Z" fill="#2F4A2C"/>
+  <path d="M0 260 C80 220 170 236 230 270 C280 300 250 360 0 380Z" fill="#1B2C1B"/>
+  <path d="M1200 190 C1130 140 1060 160 1020 196 C960 170 900 190 880 230 C860 300 960 340 1200 350Z" fill="#2F4A2C"/>
+  <g transform="translate(905 232)">
+   <rect x="0" y="40" width="150" height="70" fill="#efe4cc"/><rect x="0" y="40" width="150" height="10" fill="#d8c8a6"/>
+   <path d="M-18 44 L75 0 L168 44Z" fill="#5a4630"/><path d="M-18 44 L75 0 L75 6 L-8 44Z" fill="#7a6145"/>
+   <rect x="18" y="62" width="30" height="26" rx="3" style="fill:var(--win)"/><rect x="102" y="62" width="30" height="26" rx="3" style="fill:var(--win)"/><rect x="62" y="66" width="26" height="44" rx="3" fill="#4b3b29"/>
+   <rect x="-10" y="108" width="170" height="8" fill="#b8a27a"/>
+  </g>
+  <g transform="translate(560 336) rotate(-8)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#3d4a44"/><circle cx="17" cy="-2" r="5" fill="#3d4a44"/><path d="M-36 6 C-60 10 -90 4 -120 12" stroke="#c9b48a" stroke-width="6" stroke-dasharray="4 5" fill="none"/></g>
+  <use href="#palm" x="250" y="110" width="120" height="240"/>
+  <use href="#palm" x="330" y="160" width="90" height="180"/>
+  <use href="#palm" x="1040" y="90" width="130" height="260"/>
+  <use href="#palm" x="820" y="150" width="96" height="190"/>
+  <use href="#palm" x="20" y="60" width="140" height="300"/>
+ </svg></div>
+<section class="band" id="area">
+ <div class="wrap two">
+  <div>
+   <h2>Playa Grande, Guanacaste</h2>
+   <p>A long, quiet beach inside Las Baulas National Marine Park, backed by mangrove estuary and dry tropical forest. There are no high-rises and no big hotels, just consistent surf, howler monkeys at dawn and sunsets over the Pacific.</p>
+   <p>From October to March the beach is a nesting ground for leatherback sea turtles, so it is protected at night. By day it is yours.</p>
+   <div class="season" aria-label="Seasons by month: dry season December to April, green season May to November">
+    <div class="dry">J</div><div class="dry">F</div><div class="dry">M</div><div class="dry">A</div><div class="wet">M</div><div class="wet">J</div><div class="wet">J</div><div class="wet">A</div><div class="wet">S</div><div class="wet">O</div><div class="wet">N</div><div class="dry">D</div>
+   </div>
+   <div class="season" aria-hidden="true" style="margin:0 0 8px"><div class="turtle"></div><div class="turtle"></div><div class="turtle"></div><div></div><div></div><div></div><div></div><div></div><div></div><div class="turtle"></div><div class="turtle"></div><div class="turtle"></div></div>
+   <div class="key"><span><i class="dry"></i>Dry season</span><span><i class="wet"></i>Green season</span><span><i style="background:#7c9b8f"></i>Turtle nesting</span></div>
+  </div>
+  <div>
+   <h3>Getting around</h3>
+   <ul class="dist">
+    <li><span>Liberia airport (LIR)</span><span>about 1 hr drive</span></li>
+    <li><span>Tamarindo, across the estuary</span><span>about 25 min drive</span></li>
+    <li><span>Playa Grande beach</span><span>2 to 15 min walk</span></li>
+    <li><span>San José airport (SJO)</span><span>about 4.5 hr drive</span></li>
+   </ul>
+   <div class="gymcard">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#2F4A2C" stroke="#E3C378"/><path d="M11 23h24" stroke="#E3C378" stroke-width="3"/><rect x="8" y="16" width="5" height="14" rx="1.5" fill="#E3C378"/><rect x="33" y="16" width="5" height="14" rx="1.5" fill="#E3C378"/></svg>
+    <p>Staying a while? Train with us at The Playa Grande Gym, a small strength gym in the jungle with visitor passes by the day or week.</p>
+    <a class="btn" href="https://playagrandegym.com" rel="noopener">Visit the gym</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="owners">
+ <div class="wrap two">
+  <div>
+   <h2>Own a home in Playa Grande?</h2>
+   <p class="lede">We look after a small number of homes so each one gets real attention: guest screening, cleaning, maintenance and honest advice on whether short-term or long-term suits your place best.</p>
+  </div>
+  <form class="stack" id="ownerForm">
+   <div class="row2"><label>Your name<input id="oName" required autocomplete="name"></label><label>Bedrooms<select id="oBeds"><option>1</option><option selected>2</option><option>3</option><option>4+</option></select></label></div>
+   <label>Tell us about the home<textarea id="oMsg" placeholder="Where it is, how often you're there, what you'd like help with"></textarea></label>
+   <button class="btn" type="submit">Prepare message</button>
+   <div id="oOut" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap two">
+  <div><h2>Good to know</h2><p class="lede" id="contact">Questions about a home, dates or a longer stay? Send us a message on WhatsApp and a real person will answer.</p><a class="btn dark" id="waMain" href="#" rel="noopener">Message us on WhatsApp</a><p class="note" id="waNote">WhatsApp: +1 250 412 8293</p></div>
+  <div>
+   <details><summary>How do I book?</summary><p>Open a home, pick your dates and send the prepared message. We confirm availability, the final price and payment details by reply. Nothing is booked until we confirm.</p></details>
+   <details><summary>Is the price shown the final price?</summary><p>It's an estimate. Short stays include a cleaning fee and Costa Rica's 13% VAT on lodging. Long-term rent is quoted monthly with a refundable deposit; utilities are explained per home.</p></details>
+   <details><summary>Do I need a car?</summary><p>Not for the beach, but most people want one for groceries, Tamarindo and day trips. Bikes and golf carts work well within Playa Grande.</p></details>
+   <details><summary>Is the beach open at night?</summary><p>During turtle nesting season, roughly October to March, park rules close the beach at night to protect nesting leatherbacks. Licensed guides run night turtle tours from the park station.</p></details>
+   <details><summary>What's the internet like?</summary><p>Most homes have fiber. Each listing says what's installed, and work-friendly homes have a desk and a backup connection.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span>Playa Grande Costa Rica Rentals · Playa Grande, Guanacaste, Costa Rica</span>
+  <span>WhatsApp +1 250 412 8293 · PlayaGrandeCostaRicaRentals.com</span>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dTitle"><button class="close" id="dClose" aria-label="Close">×</button><div id="dBody"></div></dialog>
+
+<script>
+{
+const WA_NUMBER='12504128293'; // business WhatsApp in international format, digits only, e.g. 50688887777
+const PH=[['kitchen-living-patio','Open kitchen and living room with sliding doors onto a jungle patio'],['exterior','The house from the garden, surrounded by palms'],['island','White kitchen island with seating for four'],['kitchen-wide','Kitchen under a vaulted wood-beam ceiling'],['kitchen-range','Kitchen with stainless range, fridge and open shelving'],['kitchen-window','Kitchen with a window onto the trees'],['island-close','Island, fridge and wood cabinetry'],['bedroom-1','Bedroom with air conditioning and a ceiling fan'],['bedroom-2','Second bedroom with garden window'],['bathroom','Bathroom with a wooden vanity and vessel sink'],['shower','Walk-in glass shower with a pebble floor'],['loft','Loft under the roof beams'],['laundry','Laundry room with washer, dryer and utility sink']];
+const H=[
+ {id:'selva',real:1,name:'Casa Selva',style:'casita',where:'Playa Grande',beds:2,baths:0,guests:0,walk:0,night:0,month:0,clean:0,f:['work'],photos:PH,feat:['Vaulted wood-beam ceilings','Island kitchen with seating for 4','Sliding doors to a jungle patio','Air conditioning in bedrooms','Ceiling fans','Dishwasher','Washer and dryer','Walk-in rain shower','Loft'],sky:0,desc:'A freshly finished home with vaulted wood-beam ceilings, a big white island kitchen and sliding doors that open the living room onto a patio in the trees. Available for short stays and long-term.'},
+ {id:'almendro',name:'Casa Almendro',style:'casita',where:'Quiet lane behind the dunes',beds:2,baths:2,guests:4,walk:4,night:165,month:2300,clean:70,f:['pool','work'],feat:['Private plunge pool','Air conditioning','Fiber internet','Desk','Outdoor shower'],sky:0,desc:'A whitewashed two-bedroom casita with a shaded terrace and plunge pool, four minutes on foot to the main beach.'},
+ {id:'baulas',name:'Villa Baulas',style:'villa',where:'Main beach road',beds:4,baths:4,guests:8,walk:3,night:420,month:0,clean:150,f:['pool'],feat:['Pool and sun deck','Air conditioning','Chef-ready kitchen','Ocean breeze terrace','Parking for 2'],sky:1,desc:'Four en-suite bedrooms around a big pool deck. Built for families and friends traveling together.'},
+ {id:'estuary',name:'Estuary Studio',style:'condo',where:'Near the mangrove estuary',beds:1,baths:1,guests:2,walk:9,night:85,month:1150,clean:40,f:['work'],feat:['Fiber internet','Standing desk','Kitchenette','Shared garden','Bike included'],sky:2,desc:'A bright studio for one or two, with a real workspace and birdsong from the mangroves.'},
+ {id:'treehouse',name:'Jungle Treehouse',style:'tree',where:'Forest edge',beds:1,baths:1,guests:2,walk:12,night:120,month:0,clean:45,f:[],feat:['Raised deck in the canopy','Outdoor rain shower','Ceiling fans','Howler monkey alarm clock'],sky:0,desc:'Wood and screen walls up among the trees. Wake up to monkeys and walk down to the waves.'},
+ {id:'guanacaste',name:'Casa Guanacaste',style:'casita',where:'Residential, gated',beds:3,baths:2,guests:6,walk:8,night:0,month:2900,clean:0,f:['pool','pets','work'],feat:['Pool','Fenced garden','Pets welcome','Air conditioning','Fiber internet','Washer and dryer'],sky:1,desc:'A three-bedroom family home with a fenced garden for kids and dogs. Long-term leases only.'},
+ {id:'surfshack',name:'Surf Shack Duplex',style:'shack',where:'Steps from the break',beds:2,baths:1,guests:4,walk:2,night:140,month:1800,clean:55,f:[],feat:['Board rack and wax station','Outdoor shower','Hammock porch','Fans and screened windows'],sky:2,desc:'Simple, breezy and two minutes from the peak. Check the waves from the porch with coffee.'},
+ {id:'congo',name:'Mono Congo Condo',style:'condo',where:'Small condo community',beds:2,baths:2,guests:4,walk:10,night:110,month:1600,clean:55,f:['pool','work'],feat:['Shared pool','Air conditioning','Fiber internet','Desk','Covered parking'],sky:0,desc:'An easy-care two-bedroom condo with a shared pool, popular with remote workers for three to six months.'},
+ {id:'sunset',name:'Sunset Ridge House',style:'villa',where:'Hillside with ocean view',beds:3,baths:3,guests:6,walk:15,night:310,month:4200,clean:110,f:['pool','work'],feat:['Ocean-view infinity pool','Air conditioning','Fiber internet','Office nook','Starlink backup'],sky:1,desc:'Up on the ridge with sunset over the Pacific from every room. A short drive or a good walk to the beach.'}
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+let store={};try{store=JSON.parse(localStorage.getItem('pgr')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('pgr',JSON.stringify(store))}catch(e){}};
+store.favs=store.favs||[];
+const st={mode:store.mode||'short',f:new Set(),sort:'rec'};
+const pad=n=>String(n).padStart(2,'0'),today=new Date(),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+
+const SK=[['#F0C873','#F8E4B8'],['#9cc3c7','#e6efe3'],['#e9b77c','#f6dcb6']];
+function pic(h,uid){
+ const [a,b]=SK[h.sky],g='g'+uid;let house='';
+ if(h.style==='casita')house=`<g transform="translate(150 118)"><rect y="30" width="120" height="58" fill="#efe4cc"/><path d="M-12 34 60 0 132 34Z" fill="#5a4630"/><rect x="14" y="48" width="24" height="20" rx="2" fill="#E3C378"/><rect x="82" y="48" width="24" height="20" rx="2" fill="#E3C378"/><rect x="50" y="52" width="20" height="36" rx="2" fill="#4b3b29"/></g>`;
+ if(h.style==='villa')house=`<g transform="translate(120 96)"><rect y="40" width="180" height="70" fill="#f1e8d4"/><rect x="40" y="6" width="100" height="40" fill="#e8dcc0"/><rect x="30" y="0" width="120" height="8" fill="#5a4630"/><rect x="-8" y="34" width="196" height="8" fill="#5a4630"/><g fill="#E3C378"><rect x="54" y="16" width="20" height="20"/><rect x="104" y="16" width="20" height="20"/><rect x="14" y="56" width="34" height="30"/><rect x="132" y="56" width="34" height="30"/></g><rect x="74" y="58" width="32" height="52" fill="#4b3b29"/><rect x="-20" y="112" width="220" height="12" rx="3" fill="#7fb0ac"/></g>`;
+ if(h.style==='condo')house=`<g transform="translate(130 92)"><rect width="150" height="120" fill="#ece2cb"/><rect x="-6" y="-6" width="162" height="10" fill="#5a4630"/><g fill="#E3C378"><rect x="16" y="18" width="28" height="22"/><rect x="62" y="18" width="28" height="22"/><rect x="106" y="18" width="28" height="22"/><rect x="16" y="62" width="28" height="22"/><rect x="106" y="62" width="28" height="22"/></g><rect x="62" y="62" width="28" height="58" fill="#4b3b29"/><path d="M8 44h134M8 88h134" stroke="#5a4630" stroke-width="4"/></g>`;
+ if(h.style==='tree')house=`<g transform="translate(150 70)"><path d="M20 70v120M100 70v120M60 70v120" stroke="#4b3b29" stroke-width="7"/><rect y="40" width="120" height="44" fill="#a07c52"/><path d="M-14 44 60 4 134 44Z" fill="#2F4A2C"/><rect x="16" y="52" width="88" height="20" fill="#E3C378"/><path d="M-10 86h140" stroke="#5a4630" stroke-width="6"/></g>`;
+ if(h.style==='shack')house=`<g transform="translate(150 128)"><rect y="20" width="110" height="56" fill="#d9c49c"/><path d="M-10 24 55 0 120 24Z" fill="#2F4A2C"/><rect x="12" y="36" width="30" height="20" fill="#E3C378"/><rect x="66" y="36" width="30" height="40" fill="#4b3b29"/><g transform="translate(118 6) rotate(10)"><rect width="10" height="70" rx="5" fill="#E3C378"/></g><g transform="translate(132 10) rotate(14)"><rect width="9" height="62" rx="4.5" fill="#8fb5aa"/></g></g>`;
+ return `<svg class="pic" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${esc(h.name)}"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#${g})"/><circle cx="${290-h.walk*6}" cy="70" r="24" fill="#fbecc4"/><path d="M0 118 C70 80 130 96 190 110 C260 84 330 90 400 112 V250 H0Z" fill="#3f5f39" opacity=".5"/>${h.walk<=6?'<rect y="160" width="400" height="30" fill="#6f9a92"/>':''}<path d="M0 ${h.walk<=6?190:170} C120 180 280 176 400 186 V250 H0Z" fill="${h.walk<=6?'#e9d6ad':'#2F4A2C'}"/>${house}<path d="M0 212 C80 196 140 206 200 226 V250 H0Z" fill="#1B2C1B"/><use href="#palm" x="10" y="40" width="90" height="190"/><use href="#palm" x="300" y="60" width="80" height="170"/></svg>`;
+}
+const priceOf=h=>st.mode==='short'?h.night:h.month;
+const meta=h=>[h.beds?h.beds+' bed':'',h.baths?h.baths+' bath':'',h.guests?'up to '+h.guests:'',h.walk?h.walk+' min to beach':''].filter(Boolean).join(' · ');
+const cover=(h,uid)=>h.photos?`<img class="pic" src="img/${h.photos[0][0]}-sm.webp" alt="${esc(h.photos[0][1])}" loading="lazy">`:pic(h,uid);
+function gal(h,big){return `<div class="track">${h.photos.map(([f,a],i)=>`<img src="img/${f}${big?'':'-sm'}.webp" alt="${esc(a)}" loading="${i?'lazy':'eager'}">`).join('')}</div><button type="button" class="gb prev" aria-label="Previous photo">‹</button><button type="button" class="gb next" aria-label="Next photo">›</button><span class="count">1 / ${h.photos.length}</span>`}
+function wireGal(el){const t=el.querySelector('.track'),c=el.querySelector('.count'),n=t.children.length;const idx=()=>Math.round(t.scrollLeft/t.clientWidth);const go=d=>{const i=Math.max(0,Math.min(n-1,idx()+d));t.scrollTo({left:i*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};el.querySelector('.prev').onclick=()=>go(-1);el.querySelector('.next').onclick=()=>go(1);t.tabIndex=0;t.setAttribute('aria-label','Photos');t.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}};t.onscroll=()=>{c.textContent=(idx()+1)+' / '+n}}
+function list(){
+ const g=+$('#guests').value,bud=+$('#budget').value;
+ let r=H.filter(h=>h.real||priceOf(h)>0);
+ if(st.mode==='short')r=r.filter(h=>h.real||h.guests>=g);else r=r.filter(h=>h.real||h.month<=bud);
+ if(st.f.has('beach'))r=r.filter(h=>h.walk&&h.walk<5);
+ for(const k of['pool','work','pets'])if(st.f.has(k))r=r.filter(h=>h.f.includes(k));
+ if(st.f.has('favs'))r=r.filter(h=>store.favs.includes(h.id));
+ if(st.sort==='lo')r.sort((a,b)=>priceOf(a)-priceOf(b));if(st.sort==='hi')r.sort((a,b)=>priceOf(b)-priceOf(a));if(st.sort==='near')r.sort((a,b)=>(a.walk||99)-(b.walk||99));
+ return r;
+}
+function render(){
+ const r=list();
+ $('#homesLede').textContent=st.mode==='short'?'Vacation homes for a few nights or a few weeks. Open one to see what\'s included and estimate your stay.':'Furnished homes for 3 months or more, priced monthly. Open one to estimate your lease.';
+ $('#grid').innerHTML=r.length?r.map((h,i)=>`<article class="card" data-id="${h.id}" tabindex="0" aria-label="${esc(h.name)}, open details">${cover(h,'c'+i)}<span class="tag${h.real?' real':''}">${h.real?'Now renting':'Sample'}</span><button class="fav" data-fav="${h.id}" aria-pressed="${store.favs.includes(h.id)}" aria-label="Save ${esc(h.name)}"><svg width="22" height="22"><use href="#heart"/></svg></button><div class="body"><h3>${esc(h.name)}</h3><div class="meta">${esc(h.where)}</div><div class="meta">${meta(h)}</div><div class="price"><span class="meta">${h.real?'Short and long stays':st.mode==='short'?'per night':'per month'}</span><b>${h.real?'Ask for rates':usd(priceOf(h))}</b></div></div></article>`).join(''):`<div class="empty">No homes match those filters yet. Try removing one, or <a href="#contact">ask us</a>: new homes often come up before they're listed.</div>`;
+}
+function setMode(m){st.mode=m;store.mode=m;save();$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('#fShort').hidden=m!=='short';$('#fLong').hidden=m!=='long';render();}
+function waHref(t){return(WA_NUMBER?'https://wa.me/'+WA_NUMBER:'https://wa.me/')+'?text='+encodeURIComponent(t)}
+function msgBlock(t){return `<div class="msg">${esc(t)}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="${waHref(t)}" rel="noopener">Open in WhatsApp</a><button type="button" class="btn ghost" data-copy>Copy message</button></div><p class="note" data-copied aria-live="polite"></p>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=b.parentElement.previousElementSibling.textContent;const n=b.parentElement.nextElementSibling;try{await navigator.clipboard.writeText(t);n.textContent='Copied. Paste it into WhatsApp or an email.'}catch(err){n.textContent='Copy not available here; select the text above instead.'}});
+
+function open(id){
+ const h=H.find(x=>x.id===id);if(!h)return;
+ const both=h.real||(h.night&&h.month),mode=h.real?st.mode:(st.mode==='short'&&h.night)||!h.month?'short':'long';
+ $('#dBody').innerHTML=`<div class="dlg"><div>${h.photos?`<div class="gal" id="dGal">${gal(h,1)}</div>`:pic(h,'d')}<div class="l"><span class="note">${h.real?'Now renting':'Sample listing'}</span><h2 id="dTitle">${esc(h.name)}</h2><div class="meta">${[esc(h.where),meta(h)].filter(Boolean).join(' · ')}</div><p style="margin-top:12px">${esc(h.desc)}</p><ul class="feat">${h.feat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="meta">${h.real?'Short stays and long-term. Rates on request.':(h.night?usd(h.night)+' per night':'Long-term only')+(h.night&&h.month?' · ':'')+(h.month?usd(h.month)+' per month':' · Short stays only')}</div></div></div>
+ <form class="r" id="dForm"><h3>Estimate and inquire</h3>${both?`<div class="seg" role="group" aria-label="Stay type"><button type="button" data-dm="short" aria-pressed="${mode==='short'}">Short stay</button><button type="button" data-dm="long" aria-pressed="${mode==='long'}">Long-term</button></div>`:''}
+ <div id="dS" ${mode==='short'?'':'hidden'} class="row2"><label>Check in<input type="date" id="dci"></label><label>Check out<input type="date" id="dco"></label></div>
+ <div id="dL" ${mode==='long'?'':'hidden'} class="row2"><label>Move in<input type="month" id="dmi"></label><label>Months<select id="dmo"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></label></div>
+ <div class="calc" id="calc" aria-live="polite"></div>
+ <div class="row2"><label>Your name<input id="dn" autocomplete="name" required></label><label>Guests<input id="dg" type="number" min="1" max="${h.guests||12}" value="2"></label></div>
+ <label style="margin-top:12px">Anything we should know?<textarea id="dm" placeholder="Arrival time, kids, pets, surfboards..."></textarea></label>
+ <button class="btn dark" type="submit" style="margin-top:12px;width:100%">Prepare inquiry</button><div id="dOut" aria-live="polite"></div>
+ <p class="note">Estimate only. We confirm availability and final price before anything is booked.</p></form></div>`;
+ const dm={v:mode};
+ $('#dci').value=$('#ci').value;$('#dco').value=$('#co').value;$('#dmi').value=$('#mi').value;$('#dmo').value=$('#months').value==='12'?'12':$('#months').value;
+ $('#dci').min=ymd(today);
+ const calc=()=>{
+  let rows=[];
+  if(h.real){rows=[['We\'ll quote this home directly. Add your dates and send the inquiry.','']];}
+  else if(dm.v==='short'){const n=Math.round((parse($('#dco').value||ymd(addD(today,1)))-parse($('#dci').value||ymd(today)))/864e5);
+   if(!$('#dci').value||!$('#dco').value||n<1){rows=[['Choose your dates to see an estimate','']];}
+   else{const sub=n*h.night,vat=(sub+h.clean)*.13;rows=[[`${usd(h.night)} × ${n} night${n>1?'s':''}`,usd(sub)],['Cleaning',usd(h.clean)],['Costa Rica VAT (13%)',usd(vat)],['Estimated total',usd(sub+h.clean+vat),1]];}
+  }else{const m=+$('#dmo').value;rows=[[`${usd(h.month)} × ${m} months`,usd(h.month*m)],['Refundable deposit (1 month)',usd(h.month)],['Due at signing',usd(h.month*2),1]];}
+  $('#calc').innerHTML=rows.map(r=>`<div${r[2]?' class="tot"':''}><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  return rows;
+ };
+ calc();
+ $('#dForm').addEventListener('input',calc);
+ $('#dForm').addEventListener('change',e=>{if(e.target.id==='dci'&&$('#dci').value){const nx=ymd(addD(parse($('#dci').value),1));$('#dco').min=nx;if(!$('#dco').value||$('#dco').value<nx)$('#dco').value=ymd(addD(parse($('#dci').value),7));calc();}});
+ $$('[data-dm]').forEach(b=>b.addEventListener('click',()=>{dm.v=b.dataset.dm;$$('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#dS').hidden=dm.v!=='short';$('#dL').hidden=dm.v!=='long';calc();}));
+ $('#dForm').addEventListener('submit',e=>{e.preventDefault();const rows=calc();const when=dm.v==='short'?($('#dci').value&&$('#dco').value?`${$('#dci').value} to ${$('#dco').value}`:'dates flexible'):`${$('#dmo').value} months from ${$('#dmi').value||'a date to discuss'}`;
+  const tot=rows.find(r=>r[2]);
+  const t=`Hi! I'm ${$('#dn').value.trim()} and I'm interested in ${h.name} (${dm.v==='short'?'short stay':'long-term'}).\nDates: ${when}\nGuests: ${$('#dg').value}${tot?`\nEstimate on the site: ${tot[1]}`:''}${$('#dm').value.trim()?'\n'+$('#dm').value.trim():''}`;
+  $('#dOut').innerHTML=msgBlock(t);});
+ $('#dlg').showModal();
+ if(h.photos)wireGal($('#dGal'));
+}
+$('#grid').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if(f){e.stopPropagation();const i=store.favs.indexOf(f.dataset.fav);i<0?store.favs.push(f.dataset.fav):store.favs.splice(i,1);save();f.setAttribute('aria-pressed',i<0);if(st.f.has('favs'))render();return}const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(c.dataset.id)}});
+$('#dClose').addEventListener('click',()=>$('#dlg').close());
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').close()});
+$$('.seg button[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$$('.chip').forEach(c=>c.addEventListener('click',()=>{const k=c.dataset.f;st.f.has(k)?st.f.delete(k):st.f.add(k);c.setAttribute('aria-pressed',st.f.has(k));render()}));
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#search').addEventListener('submit',e=>{e.preventDefault();render();$('#homes').scrollIntoView()});
+['#guests','#budget'].forEach(s=>$(s).addEventListener('change',render));
+$('#ci').min=ymd(today);$('#ci').addEventListener('change',()=>{if(!$('#ci').value)return;const nx=ymd(addD(parse($('#ci').value),1));$('#co').min=nx;if(!$('#co').value||$('#co').value<nx)$('#co').value=ymd(addD(parse($('#ci').value),7))});
+$('#mi').min=today.getFullYear()+'-'+pad(today.getMonth()+1);
+$('#showLong').addEventListener('click',()=>{setMode('long');$('#homes').scrollIntoView()});
+$('#menuBtn').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)});
+$('#links').addEventListener('click',e=>{if(e.target.tagName==='A'){$('#links').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}});
+$('#ownerForm').addEventListener('submit',e=>{e.preventDefault();$('#oOut').innerHTML=msgBlock(`Hi! I'm ${$('#oName').value.trim()} and I own a ${$('#oBeds').value}-bedroom home in Playa Grande.\n${$('#oMsg').value.trim()}`)});
+$('#waMain').href=waHref('Hi! I have a question about renting in Playa Grande.');
+const F=H[0];$('#fName').textContent=F.name;$('#fDesc').textContent=F.desc;$('#fFeat').innerHTML=F.feat.map(x=>`<li>${esc(x)}</li>`).join('');$('#fGal').innerHTML=gal(F,1);wireGal($('#fGal'));
+$('#fOpen').addEventListener('click',()=>open(F.id));$('#fWa').href=waHref(`Hi! I'm interested in ${F.name} in Playa Grande. Is it available?`);
+setMode(st.mode);
+}
+</script>
+</body>
+</html>
